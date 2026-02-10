@@ -31,12 +31,12 @@ export function StudentLayoutContent({ children, userNav }: { children: React.Re
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <Link href={item.href} legacyBehavior passHref>
-                  <SidebarMenuButton tooltip={item.label} isActive={pathname === item.href || (item.href !== '/student/dashboard' && pathname.startsWith(item.href))}>
+                <SidebarMenuButton asChild tooltip={item.label} isActive={pathname === item.href || (item.href !== '/student/dashboard' && pathname.startsWith(item.href))}>
+                  <Link href={item.href}>
                     <item.icon />
                     <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </Link>
+                  </Link>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>

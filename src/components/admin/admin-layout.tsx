@@ -33,12 +33,12 @@ export function AdminLayoutContent({ children, userNav }: { children: React.Reac
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <Link href={item.href} legacyBehavior passHref>
-                  <SidebarMenuButton tooltip={item.label} isActive={pathname === item.href || (item.href !== '/admin/dashboard' && pathname.startsWith(item.href))}>
+                <SidebarMenuButton asChild tooltip={item.label} isActive={pathname === item.href || (item.href !== '/admin/dashboard' && pathname.startsWith(item.href))}>
+                  <Link href={item.href}>
                     <item.icon />
                     <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </Link>
+                  </Link>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
