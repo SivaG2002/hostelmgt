@@ -8,7 +8,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { complaints } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import type { Complaint } from "@/lib/types";
-import { redirect } from "next/navigation";
 
 const getStatusBadge = (status: Complaint['status']) => {
     switch (status) {
@@ -25,10 +24,7 @@ const getStatusBadge = (status: Complaint['status']) => {
 
 export default async function StudentComplaintsPage() {
     const session = await getSession();
-    if (!session) {
-        redirect('/');
-    }
-    const studentComplaints = complaints.filter(c => c.studentId === session.id);
+    const studentComplaints = complaints.filter(c => c.studentId === session?.id);
 
     return (
         <div className="grid gap-6 md:grid-cols-3">
