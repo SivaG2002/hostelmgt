@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { summarizeNoticeForStudent } from '@/ai/flows/summarize-notice-for-student';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,7 +38,7 @@ function SubmitButton() {
 
 export function NoticeForm() {
   const { toast } = useToast();
-  const [formState, formAction] = useFormState(createNoticeAction, initialState);
+  const [formState, formAction] = useActionState(createNoticeAction, initialState);
   const [noticeContent, setNoticeContent] = useState('');
   const [summary, setSummary] = useState('');
   const [isSummarizing, setIsSummarizing] = useState(false);
