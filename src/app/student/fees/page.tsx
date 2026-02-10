@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { fees } from "@/lib/data";
 import type { Fee } from "@/lib/types";
 import { CircleDollarSign } from "lucide-react";
+import { redirect } from "next/navigation";
 
 const getStatusBadge = (status: Fee['status']) => {
     switch (status) {
@@ -21,6 +22,9 @@ const getStatusBadge = (status: Fee['status']) => {
 
 export default async function StudentFeesPage() {
     const session = await getSession();
+    if (!session) {
+        redirect('/');
+    }
     const studentFees = fees.filter(f => f.studentId === session.id);
     const outstandingFee = studentFees.find(f => f.status === 'Unpaid' || f.status === 'Overdue');
     const paymentHistory = studentFees.filter(f => f.status === 'Paid');
